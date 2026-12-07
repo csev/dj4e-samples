@@ -26,7 +26,8 @@ async function updateMsg() {
             document.getElementById('chatcontent').innerHTML +=
                 '<p>'+arow[0] + '<br/>&nbsp;&nbsp;'+arow[1]+"</p>\n";
         }
-        setTimeout('updateMsg()', 4000);
+        // Without parentheses, updateMsg is a reference and not a call
+        setTimeout(updateMsg, 4000);
       })
       .catch((error) => {
           alert(error);
@@ -35,7 +36,8 @@ async function updateMsg() {
 }
 
 document.addEventListener("DOMContentLoaded", function(){
-    setTimeout('updateMsg()', 2000);
+    // Without parentheses, updateMsg is a reference and not a call
+    setTimeout(updateMsg, 2000);
 });
 </script>
 {% endblock %}
